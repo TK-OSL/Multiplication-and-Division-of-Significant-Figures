@@ -1,0 +1,550 @@
+<!-- 
+  Project: Multiplication and Division of Significant Figures Simulator
+  Developer: opensimlab.org
+  Author: AI Assistant
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Significant Figures Calculator | เครื่องคำนวณเลขนัยสำคัญ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .math-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .number-input {
+            transition: all 0.2s ease-in-out;
+        }
+        .number-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.2), 0 4px 6px -2px rgba(249, 115, 22, 0.1);
+        }
+        /* Bilingual Toggle Styles */
+        body.lang-en .show-th { display: none !important; }
+        body.lang-th .show-en { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 text-lg min-h-screen flex flex-col lang-en">
+
+    <header class="bg-white border-b-2 border-slate-200 shadow-sm py-6 mb-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800 tracking-tight text-center md:text-left">
+                    <span class="show-en">Significant Figures <span class="text-orange-500">Calculator</span></span>
+                    <span class="show-th">เครื่องคำนวณ<span class="text-orange-500">เลขนัยสำคัญ</span></span>
+                </h1>
+                <p class="text-slate-500 mt-1 font-medium text-center md:text-left">
+                    <span class="show-en">Multiplication & Division Rules</span>
+                    <span class="show-th">กฎการคูณและการหาร</span>
+                </p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block bg-orange-100 text-orange-600 px-4 py-2 rounded-full font-semibold text-sm">
+                    <span class="show-en">Interactive Learning Tool</span>
+                    <span class="show-th">เครื่องมือการเรียนรู้แบบโต้ตอบ</span>
+                </div>
+                <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 select-none shadow-inner" id="lang-toggle">
+                    <div id="tab-en" class="cursor-pointer px-4 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 text-center min-w-[3.5rem]">EN</div>
+                    <div id="tab-th" class="cursor-pointer px-4 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 text-center min-w-[3.5rem]">TH</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        
+        <!-- SECTION 1: THEORY AND RULES -->
+        <section class="bg-white p-8 rounded-2xl shadow-md border-t-8 border-orange-400 flex flex-col h-auto">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                <span class="show-en">Theory & Rules</span>
+                <span class="show-th">ทฤษฎีและกฎเกณฑ์</span>
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Counting rules -->
+                <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                    <h3 class="font-bold text-blue-900 text-xl mb-3">
+                        <span class="show-en">Rules for Counting Significant Figures</span>
+                        <span class="show-th">หลักการนับเลขนัยสำคัญ</span>
+                    </h3>
+                    <div class="show-en">
+                        <ul class="list-disc text-slate-700 space-y-2 ml-5">
+                            <li><strong>Non-zero digits (1-9)</strong> are always significant (e.g., <span class="math-font font-medium">123</span> has 3 sig figs).</li>
+                            <li><strong>Zeros between non-zero digits</strong> are always significant (e.g., <span class="math-font font-medium">405</span> has 3 sig figs).</li>
+                            <li><strong>Leading zeros</strong> are <span class="text-red-500 font-bold">never</span> significant. They only indicate the decimal position (e.g., <span class="math-font font-medium">0.002</span> has 1 sig fig).</li>
+                            <li><strong>Trailing zeros with a decimal point</strong> are always significant (e.g., <span class="math-font font-medium">520.00</span> has 5 sig figs).</li>
+                            <li><strong>Trailing zeros without a decimal point</strong> are generally <span class="text-red-500 font-bold">not</span> considered significant, as they are ambiguous (e.g., <span class="math-font font-medium">1200</span> has 2 sig figs: 1 and 2).</li>
+                        </ul>
+                    </div>
+                    <div class="show-th">
+                        <ul class="list-disc text-slate-700 space-y-2 ml-5">
+                            <li><strong>ตัวเลขที่ไม่ใช่ศูนย์ (1-9)</strong> ให้นับเป็นเลขนัยสำคัญเสมอ (เช่น <span class="math-font font-medium">123</span> มีเลขนัยสำคัญ 3 ตัว)</li>
+                            <li><strong>เลขศูนย์ที่อยู่ระหว่างตัวเลขอื่น</strong> ให้นับเป็นเลขนัยสำคัญเสมอ (เช่น <span class="math-font font-medium">405</span> มีเลขนัยสำคัญ 3 ตัว)</li>
+                            <li><strong>เลขศูนย์ที่อยู่ด้านหน้า</strong> <span class="text-red-500 font-bold">ไม่นับ</span>เป็นเลขนัยสำคัญเสมอ ทำหน้าที่เพียงบอกตำแหน่งทศนิยม (เช่น <span class="math-font font-medium">0.002</span> มีเลขนัยสำคัญ 1 ตัว)</li>
+                            <li><strong>เลขศูนย์ที่อยู่ด้านหลัง และมีจุดทศนิยม</strong> ให้นับเป็นเลขนัยสำคัญเสมอ (เช่น <span class="math-font font-medium">520.00</span> มีเลขนัยสำคัญ 5 ตัว)</li>
+                            <li><strong>เลขศูนย์ที่อยู่ด้านหลัง แต่ไม่มีจุดทศนิยม</strong> โดยทั่วไปจะ<span class="text-red-500 font-bold">ไม่นับ</span>เป็นเลขนัยสำคัญ เนื่องจากมีความกำกวม (เช่น <span class="math-font font-medium">1200</span> มีเลขนัยสำคัญ 2 ตัว คือ 1 และ 2)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Rule block -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-800 text-xl mb-3">
+                        <span class="show-en">Rules for Multiplication & Division</span>
+                        <span class="show-th">กฎการคูณและการหาร</span>
+                    </h3>
+                    <p class="text-slate-700 leading-relaxed show-en">
+                        When multiplying or dividing, the final answer must have the same number of significant figures as the measurement with the <strong class="text-orange-600">fewest significant figures</strong>.
+                    </p>
+                    <p class="text-slate-700 leading-relaxed show-th">
+                        เมื่อทำการคูณหรือหาร คำตอบสุดท้ายจะต้องมีจำนวนเลขนัยสำคัญเท่ากับตัวเลขในโจทย์ที่มี <strong class="text-orange-600">จำนวนเลขนัยสำคัญน้อยที่สุด</strong>
+                    </p>
+                </div>
+
+                <!-- Rounding rules -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-800 text-xl mb-3">
+                        <span class="show-en">Rounding Rules</span>
+                        <span class="show-th">กฎการปัดเศษ</span>
+                    </h3>
+                    <div class="show-en">
+                        <p class="text-slate-700 leading-relaxed mb-2">Look at the digit immediately to the right of your last significant figure:</p>
+                        <ul class="list-disc list-inside text-slate-700 space-y-1 ml-2">
+                            <li>If it is less than 5 (0, 1, 2, 3, 4), <strong class="text-red-500">round down</strong> (drop it).</li>
+                            <li>If it is 5 or more (5, 6, 7, 8, 9), <strong class="text-green-600">round up</strong> by adding 1 to the preceding digit.</li>
+                        </ul>
+                    </div>
+                    <div class="show-th">
+                        <p class="text-slate-700 leading-relaxed mb-2">ให้พิจารณาตัวเลขที่อยู่ถัดจากเลขนัยสำคัญตัวสุดท้ายของคุณไปทางขวามือ:</p>
+                        <ul class="list-disc list-inside text-slate-700 space-y-1 ml-2">
+                            <li>ถ้าน้อยกว่า 5 (0, 1, 2, 3, 4) ให้ <strong class="text-red-500">ปัดทิ้ง (round down)</strong></li>
+                            <li>ถ้าตั้งแต่ 5 ขึ้นไป (5, 6, 7, 8, 9) ให้ <strong class="text-green-600">ปัดขึ้น (round up)</strong> โดยเพิ่มค่าตัวเลขก่อนหน้าขึ้น 1</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Static Examples -->
+                <div>
+                    <h3 class="font-bold text-slate-800 text-xl border-b border-slate-200 pb-2 mb-4">
+                        <span class="show-en">Examples</span>
+                        <span class="show-th">ตัวอย่าง</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Example 1 -->
+                        <div class="bg-orange-50 p-4 rounded-xl border border-orange-100 flex flex-col justify-between">
+                            <div>
+                                <p class="text-sm font-semibold text-orange-800 mb-3">
+                                    <span class="show-en">Example 1: Multiplication</span>
+                                    <span class="show-th">ตัวอย่างที่ 1: การคูณ</span>
+                                </p>
+                                <div class="math-font text-lg text-slate-700 flex flex-col items-center w-full mx-auto pb-4">
+                                    <div class="relative w-32">
+                                        <div class="text-right tracking-widest whitespace-pre"> 4.56</div>
+                                        <div class="text-right tracking-widest whitespace-pre border-b border-slate-400 pb-1 mb-1"> 1.4 </div>
+                                        <div class="absolute right-[-24px] top-1/2 transform -translate-y-1/2 text-slate-400 font-bold text-xl">×</div>
+                                        <div class="text-right text-slate-500 tracking-widest whitespace-pre"> 6.384</div>
+                                        <div class="text-right font-bold text-green-700 mt-1 tracking-widest whitespace-pre"> 6.4 </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-white p-3 rounded-lg shadow-sm border border-orange-100">
+                                <div class="text-sm text-slate-700 leading-relaxed show-en">
+                                    • Value 1 (4.56) has 3 sig figs.<br>
+                                    • Value 2 (1.4) has 2 sig figs. <strong class="text-orange-600">(Fewest)</strong><br>
+                                    <span class="block mt-2 pt-2 border-t border-slate-100 text-slate-800">
+                                        <strong>Reasoning:</strong> The answer must be based on the fewest significant figures, so the result is rounded to <strong>2 significant figures</strong>.
+                                    </span>
+                                </div>
+                                <div class="text-sm text-slate-700 leading-relaxed show-th">
+                                    • ค่าที่ 1 (4.56) มีเลขนัยสำคัญ 3 ตัว<br>
+                                    • ค่าที่ 2 (1.4) มีเลขนัยสำคัญ 2 ตัว <strong class="text-orange-600">(น้อยที่สุด)</strong><br>
+                                    <span class="block mt-2 pt-2 border-t border-slate-100 text-slate-800">
+                                        <strong>เหตุผล:</strong> คำตอบต้องยึดตามจำนวนเลขนัยสำคัญที่น้อยที่สุด ดังนั้นผลลัพธ์จึงถูกปัดเศษให้เหลือ <strong>เลขนัยสำคัญ 2 ตัว</strong>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Example 2 -->
+                        <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800 mb-3">
+                                    <span class="show-en">Example 2: Division</span>
+                                    <span class="show-th">ตัวอย่างที่ 2: การหาร</span>
+                                </p>
+                                <div class="math-font text-lg text-slate-700 flex flex-col items-center w-full mx-auto pb-4">
+                                    <div class="relative w-32">
+                                        <div class="text-right tracking-widest whitespace-pre">15.5 </div>
+                                        <div class="text-right tracking-widest whitespace-pre border-b border-slate-400 pb-1 mb-1"> 5.0 </div>
+                                        <div class="absolute right-[-24px] top-1/2 transform -translate-y-1/2 text-slate-400 font-bold text-xl">÷</div>
+                                        <div class="text-right text-slate-500 tracking-widest whitespace-pre"> 3.1 </div>
+                                        <div class="text-right font-bold text-green-700 mt-1 tracking-widest whitespace-pre"> 3.1 </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-white p-3 rounded-lg shadow-sm border border-slate-200">
+                                <div class="text-sm text-slate-700 leading-relaxed show-en">
+                                    • Value 1 (15.5) has 3 sig figs.<br>
+                                    • Value 2 (5.0) has 2 sig figs. <strong class="text-orange-600">(Fewest)</strong><br>
+                                    <span class="block mt-2 pt-2 border-t border-slate-100 text-slate-800">
+                                        <strong>Reasoning:</strong> The answer must be based on the fewest significant figures, so the result is kept at <strong>2 significant figures</strong>.
+                                    </span>
+                                </div>
+                                <div class="text-sm text-slate-700 leading-relaxed show-th">
+                                    • ค่าที่ 1 (15.5) มีเลขนัยสำคัญ 3 ตัว<br>
+                                    • ค่าที่ 2 (5.0) มีเลขนัยสำคัญ 2 ตัว <strong class="text-orange-600">(น้อยที่สุด)</strong><br>
+                                    <span class="block mt-2 pt-2 border-t border-slate-100 text-slate-800">
+                                        <strong>เหตุผล:</strong> คำตอบต้องยึดตามจำนวนเลขนัยสำคัญที่น้อยที่สุด ดังนั้นผลลัพธ์จึงถูกคงไว้ที่ <strong>เลขนัยสำคัญ 2 ตัว</strong>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE SIMULATOR (Right) -->
+        <section class="bg-white p-8 rounded-2xl shadow-md border-t-8 border-slate-700 flex flex-col">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                <span class="show-en">Interactive Simulator</span>
+                <span class="show-th">เครื่องจำลองการคำนวณ</span>
+            </h2>
+
+            <!-- Custom Error Message Container -->
+            <div id="error-message" class="hidden mb-4 p-4 bg-red-50 text-red-700 border border-red-200 rounded-lg text-base font-medium text-center shadow-sm">
+                <!-- Error text injected here -->
+            </div>
+
+            <!-- Input Form -->
+            <div class="space-y-4 mb-8 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <input type="text" id="num1" class="number-input w-full md:w-2/5 px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-orange-500 text-center font-mono text-xl" autocomplete="off">
+                    
+                    <select id="operator" class="w-full md:w-1/5 px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-orange-500 text-center text-xl font-bold bg-white cursor-pointer hover:bg-slate-50 transition">
+                        <option value="*">×</option>
+                        <option value="/">÷</option>
+                    </select>
+                    
+                    <input type="text" id="num2" class="number-input w-full md:w-2/5 px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-orange-500 text-center font-mono text-xl" autocomplete="off">
+                </div>
+
+                <div class="flex gap-4 pt-4 border-t border-slate-200">
+                    <button id="btn-random" class="w-1/3 py-3 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition duration-200 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span class="show-en">Random</span>
+                        <span class="show-th">สุ่มตัวเลข</span>
+                    </button>
+                    <button id="btn-calculate" class="w-2/3 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg shadow-md transition duration-200">
+                        <span class="show-en">Show Steps & Explanation</span>
+                        <span class="show-th">แสดงวิธีทำและคำอธิบาย</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Area (Hidden by default) -->
+            <div id="results-area" class="hidden flex-col items-center">
+                
+                <!-- Visual Math Setup -->
+                <div class="bg-white border-2 border-slate-100 rounded-xl p-8 w-full shadow-inner mb-6 relative">
+                    <div id="visual-math" class="w-max mx-auto relative pr-12">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Explanation -->
+                <div class="w-full bg-orange-50 border border-orange-200 rounded-xl p-6 text-slate-700 space-y-4">
+                    <h3 class="font-bold text-orange-800 text-xl border-b border-orange-200 pb-2">
+                        <span class="show-en">Step-by-Step Explanation</span>
+                        <span class="show-th">คำอธิบายทีละขั้นตอน</span>
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-3" id="explanation-list">
+                        <!-- Content injected via JS -->
+                    </ol>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-6 text-center mt-auto">
+        <p class="text-base show-en">
+            Developed by <a href="https://opensimlab.org" target="_blank" class="text-orange-400 hover:text-orange-300 underline transition">opensimlab.org</a> 
+            | Code generated by AI Assistant
+        </p>
+        <p class="text-base show-th">
+            พัฒนาโดย <a href="https://opensimlab.org" target="_blank" class="text-orange-400 hover:text-orange-300 underline transition">opensimlab.org</a> 
+            | โค้ดสร้างโดย AI Assistant
+        </p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const num1Input = document.getElementById('num1');
+        const num2Input = document.getElementById('num2');
+        const operatorSelect = document.getElementById('operator');
+        const btnRandom = document.getElementById('btn-random');
+        const btnCalculate = document.getElementById('btn-calculate');
+        const tabEn = document.getElementById('tab-en');
+        const tabTh = document.getElementById('tab-th');
+        const resultsArea = document.getElementById('results-area');
+        const visualMathContainer = document.getElementById('visual-math');
+        const explanationList = document.getElementById('explanation-list');
+        const errorMessage = document.getElementById('error-message');
+
+        // Helper: Language State Management
+        function isEnglish() {
+            return document.body.classList.contains('lang-en');
+        }
+
+        function updatePlaceholders() {
+            const en = isEnglish();
+            num1Input.placeholder = en ? "Number 1 (e.g., 12.3)" : "ตัวเลขที่ 1 (เช่น 12.3)";
+            num2Input.placeholder = en ? "Number 2 (e.g., 2.0)" : "ตัวเลขที่ 2 (เช่น 2.0)";
+        }
+
+        // Language Toggle Logic
+        function updateToggleUI() {
+            if (isEnglish()) {
+                tabEn.className = "cursor-pointer px-4 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 text-center min-w-[3.5rem] bg-white text-slate-700 shadow-sm";
+                tabTh.className = "cursor-pointer px-4 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 text-center min-w-[3.5rem] text-slate-500 hover:text-slate-600";
+            } else {
+                tabTh.className = "cursor-pointer px-4 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 text-center min-w-[3.5rem] bg-white text-orange-500 shadow-sm";
+                tabEn.className = "cursor-pointer px-4 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 text-center min-w-[3.5rem] text-slate-500 hover:text-slate-600";
+            }
+        }
+
+        function setLanguage(lang) {
+            if (lang === 'en') {
+                document.body.classList.remove('lang-th');
+                document.body.classList.add('lang-en');
+            } else {
+                document.body.classList.remove('lang-en');
+                document.body.classList.add('lang-th');
+            }
+            updateToggleUI();
+            updatePlaceholders();
+            
+            // Re-render calculation if results are showing to translate dynamic text
+            if (!resultsArea.classList.contains('hidden') && num1Input.value && num2Input.value) {
+                calculate();
+            }
+            // Hide error state on toggle
+            errorMessage.classList.add('hidden');
+        }
+
+        tabEn.addEventListener('click', () => setLanguage('en'));
+        tabTh.addEventListener('click', () => setLanguage('th'));
+
+        // Initialize placeholders and UI
+        updateToggleUI();
+        updatePlaceholders();
+
+        // Helper: Show Error Message
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorMessage.classList.remove('hidden');
+            setTimeout(() => {
+                errorMessage.classList.add('hidden');
+            }, 4000);
+        }
+
+        // Helper: Count Significant Figures
+        function getSigFigs(str) {
+            let s = str.trim().replace(/^-/, ''); // remove negative sign
+            if (!s) return 0;
+
+            if (!s.includes('.')) {
+                s = s.replace(/0+$/, '');
+                return s.length;
+            } else {
+                s = s.replace(/^0+/, ''); 
+                if (s.startsWith('.')) {
+                    s = s.replace(/^\.0*/, ''); 
+                } else {
+                    s = s.replace('.', ''); 
+                }
+                return s.length;
+            }
+        }
+
+        // Helper: Generate HTML for perfectly aligned decimals
+        function generateAlignedHtml(numStr, isResult = false, isRaw = false) {
+            const parts = numStr.split('.');
+            const intPart = parts[0] || '0';
+            const fracPart = parts.length > 1 ? parts[1] : '';
+            
+            let textColor = isResult && !isRaw ? 'text-green-700' : (isRaw ? 'text-slate-400' : 'text-slate-800');
+            let weight = isResult && !isRaw ? 'font-bold' : 'font-medium';
+            let bgClass = isResult && !isRaw ? 'bg-green-50 rounded px-2 py-1 -ml-2 -mr-2' : '';
+
+            return `
+                <div class="flex justify-center math-font text-2xl tracking-widest w-full ${textColor} ${weight} ${bgClass}">
+                    <div class="w-1/2 text-right">${intPart}</div>
+                    <div class="w-4 text-center font-bold ${isResult && !isRaw ? 'text-green-600' : 'text-orange-500'}">${parts.length > 1 ? '.' : '&nbsp;'}</div>
+                    <div class="w-1/2 text-left">${fracPart}</div>
+                </div>
+            `;
+        }
+
+        function cleanMath(num) {
+            return Number(parseFloat(num).toPrecision(14)).toString();
+        }
+
+        // Main Calculate Function
+        function calculate() {
+            errorMessage.classList.add('hidden');
+
+            const n1Str = num1Input.value.trim();
+            const n2Str = num2Input.value.trim();
+            const op = operatorSelect.value;
+            const en = isEnglish();
+
+            // Validation
+            if (!n1Str || !n2Str || isNaN(n1Str) || isNaN(n2Str)) {
+                showError(en ? "Please enter valid numbers in both fields." : "กรุณากรอกตัวเลขให้ถูกต้องทั้งสองช่อง");
+                return;
+            }
+
+            const n1 = parseFloat(n1Str);
+            const n2 = parseFloat(n2Str);
+
+            if (op === '/' && n2 === 0) {
+                showError(en ? "Cannot divide by zero." : "ไม่สามารถหารด้วยศูนย์ได้");
+                return;
+            }
+
+            const sf1 = getSigFigs(n1Str);
+            const sf2 = getSigFigs(n2Str);
+            const targetSF = Math.min(sf1, sf2);
+
+            let rawResult;
+            if (op === '*') rawResult = n1 * n2;
+            else rawResult = n1 / n2;
+            
+            let rawStr = cleanMath(rawResult);
+            let finalResult = parseFloat(rawStr).toPrecision(targetSF);
+            let finalStr = Number(finalResult).toString();
+            
+            if (!finalStr.includes('e')) {
+                let currentSF = getSigFigs(finalStr);
+                if (currentSF < targetSF) {
+                    if (!finalStr.includes('.')) finalStr += '.';
+                    finalStr += '0'.repeat(targetSF - currentSF);
+                }
+            }
+
+            // Rounding Logic Text
+            const expFormat = parseFloat(rawStr).toExponential();
+            const digitsOnly = expFormat.split('e')[0].replace('.', '').replace(/^-/, '');
+            
+            let roundingDigit = 0;
+            let explanationAction = "";
+            let whyAction = "";
+
+            if (digitsOnly.length > targetSF) {
+                roundingDigit = parseInt(digitsOnly[targetSF]);
+                if (roundingDigit >= 5) {
+                    explanationAction = en ? `<strong class="text-green-600">round up</strong>` : `<strong class="text-green-600">ปัดขึ้น</strong>`;
+                    whyAction = en ? `Since the digit ${roundingDigit} is 5 or more, we round up the preceding digit.` : `เนื่องจากตัวเลข ${roundingDigit} มีค่าตั้งแต่ 5 ขึ้นไป เราจึงบวกเพิ่มตัวเลขก่อนหน้า`;
+                } else {
+                    explanationAction = en ? `<strong class="text-red-500">round down (drop it)</strong>` : `<strong class="text-red-500">ปัดทิ้ง</strong>`;
+                    whyAction = en ? `Since the digit ${roundingDigit} is less than 5, we drop it.` : `เนื่องจากตัวเลข ${roundingDigit} มีค่าน้อยกว่า 5 เราจึงตัดทิ้ง`;
+                }
+            } else {
+                explanationAction = en ? "keep the value (or pad with zeros to maintain sig figs)" : "คงค่าเดิมไว้ (หรือเติมศูนย์เพื่อรักษาจำนวนเลขนัยสำคัญ)";
+                whyAction = en ? "Since there are no further digits to consider for rounding." : "เนื่องจากไม่มีตัวเลขถัดไปให้พิจารณาเพื่อปัดเศษแล้ว";
+            }
+
+            // Visual Math Rendering
+            visualMathContainer.innerHTML = `
+                <div class="flex flex-col gap-1 w-64 pb-3 border-b-2 border-slate-300 relative z-10">
+                    ${generateAlignedHtml(n1Str)}
+                    ${generateAlignedHtml(n2Str)}
+                    <div class="absolute right-[-20px] top-1/2 transform -translate-y-1/2 text-4xl text-slate-400 font-bold bg-white pl-2">
+                        ${op === '*' ? '×' : '÷'}
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2 w-64 pt-3">
+                    ${generateAlignedHtml(rawStr, false, true)}
+                    ${generateAlignedHtml(finalStr, true, false)}
+                </div>
+            `;
+
+            // Dynamic Bilingual List
+            explanationList.innerHTML = en ? `
+                <li>First number (<strong>${n1Str}</strong>) has <strong class="text-orange-600">${sf1}</strong> sig figs.</li>
+                <li>Second number (<strong>${n2Str}</strong>) has <strong class="text-orange-600">${sf2}</strong> sig figs.</li>
+                <li>According to the rule, the final answer must have the <strong>fewest</strong> significant figures. Therefore, the answer must have exactly <strong class="text-orange-600 border-b-2 border-orange-400">${targetSF}</strong> sig figs.</li>
+                <li>The raw result (before rounding) is <span class="math-font text-slate-500">${rawStr}</span></li>
+                <li>Counting ${targetSF} sig figs from the raw result, the next digit (the rounding digit) is <strong class="text-xl">${digitsOnly.length > targetSF ? roundingDigit : 'None'}</strong>. ${whyAction} Therefore, we ${explanationAction}.</li>
+                <li class="pt-2 text-xl font-bold text-slate-800">Final Answer: <span class="bg-green-100 text-green-800 px-3 py-1 rounded math-font">${finalStr}</span></li>
+            ` : `
+                <li>ตัวเลขแรก (<strong>${n1Str}</strong>) มีเลขนัยสำคัญ <strong class="text-orange-600">${sf1}</strong> ตัว</li>
+                <li>ตัวเลขที่สอง (<strong>${n2Str}</strong>) มีเลขนัยสำคัญ <strong class="text-orange-600">${sf2}</strong> ตัว</li>
+                <li>ตามกฎแล้ว คำตอบสุดท้ายต้องมีเลขนัยสำคัญเท่ากับตัวที่มีจำนวน <strong>น้อยที่สุด</strong> ดังนั้นคำตอบต้องมีเลขนัยสำคัญ <strong class="text-orange-600 border-b-2 border-orange-400">${targetSF}</strong> ตัวพอดี</li>
+                <li>ผลลัพธ์ดิบ (ก่อนปัดเศษ) คือ <span class="math-font text-slate-500">${rawStr}</span></li>
+                <li>เมื่อนับเลขนัยสำคัญ ${targetSF} ตำแหน่งจากผลลัพธ์ดิบ ตัวเลขในตำแหน่งถัดไป (ตัวเลขสำหรับปัดเศษ) คือ <strong class="text-xl">${digitsOnly.length > targetSF ? roundingDigit : 'ไม่มี'}</strong> ${whyAction} ดังนั้นเราจึง ${explanationAction}</li>
+                <li class="pt-2 text-xl font-bold text-slate-800">คำตอบสุดท้าย: <span class="bg-green-100 text-green-800 px-3 py-1 rounded math-font">${finalStr}</span></li>
+            `;
+
+            resultsArea.classList.remove('hidden');
+            resultsArea.classList.add('flex');
+            resultsArea.style.opacity = 0;
+            setTimeout(() => {
+                resultsArea.style.transition = "opacity 0.4s ease-in";
+                resultsArea.style.opacity = 1;
+                if(window.innerWidth < 1024) {
+                    resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 10);
+        }
+
+        // Random generator
+        function generateRandom() {
+            const randomType1 = Math.random();
+            const randomType2 = Math.random();
+            
+            const getNum = (type) => {
+                if (type < 0.33) return (Math.random() * 20 + 1).toFixed(2);
+                else if (type < 0.66) return (Math.random() * 0.05 + 0.001).toFixed(4);
+                else return (Math.floor(Math.random() * 50) + 10).toString() + ".0";
+            };
+
+            num1Input.value = getNum(randomType1);
+            num2Input.value = getNum(randomType2);
+            operatorSelect.value = Math.random() > 0.5 ? '*' : '/';
+            
+            resultsArea.classList.add('hidden');
+            resultsArea.classList.remove('flex');
+            errorMessage.classList.add('hidden');
+        }
+
+        // Listeners
+        btnCalculate.addEventListener('click', calculate);
+        btnRandom.addEventListener('click', generateRandom);
+        
+        num1Input.addEventListener('keypress', e => { if (e.key === 'Enter') calculate(); });
+        num2Input.addEventListener('keypress', e => { if (e.key === 'Enter') calculate(); });
+
+        const hideResults = () => {
+            resultsArea.classList.add('hidden');
+            resultsArea.classList.remove('flex');
+            errorMessage.classList.add('hidden');
+        };
+        num1Input.addEventListener('input', hideResults);
+        num2Input.addEventListener('input', hideResults);
+        operatorSelect.addEventListener('change', hideResults);
+
+    </script>
+</body>
+</html>
